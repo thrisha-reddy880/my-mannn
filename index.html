@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A New Year With You 💜</title>
+  <!-- Google Fonts for dreamy, romantic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating ambient background doodles (generated via JS) -->
+  <div id="floating-bg" aria-hidden="true"></div>
+
+  <!-- Full-screen Canvas for Fireworks & Confetti -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1. WELCOME SCREEN -->
+  <section id="welcome-screen" class="welcome-overlay">
+    <div class="welcome-content">
+      <div class="deco-row">✨ 🎀 🌸 ✨</div>
+      <h1 class="script-title">Heyyyy My Love! 💗</h1>
+      <p class="subtitle">Someone has a little surprise for you...</p>
+
+      <!-- Animated Envelope -->
+      <div class="envelope-wrapper" id="welcome-envelope">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-letter">
+            <span>For You 💜</span>
+          </div>
+          <div class="heart-seal">💌</div>
+        </div>
+      </div>
+
+      <button id="open-surprise-btn" class="btn-primary">
+        Open Your Surprise 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN WEBSITE (Revealed after opening envelope) -->
+  <main id="main-content" class="hidden">
+    <!-- Minimal Sticky Navigation -->
+    <nav class="navbar">
+      <div class="nav-brand">💜 A New Year With You</div>
+      <div class="nav-links">
+        <a href="#countdown">Countdown</a>
+        <a href="#letter">Letter</a>
+        <a href="#story">Story</a>
+        <a href="#wishes">12 Wishes</a>
+        <a href="#memories">Memories</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#open-when">Open When</a>
+      </div>
+    </nav>
+
+    <!-- 2. NEW YEAR COUNTDOWN -->
+    <section id="countdown" class="section reveal">
+      <div class="container center">
+        <span class="pill-tag">✨ Almost Time ✨</span>
+        <h2 class="section-title">Counting Down to <span id="target-year">2027</span></h2>
+        <p class="section-subtitle">
+          Counting down to another beautiful year with you.
+        </p>
+
+        <div class="countdown-grid">
+          <div class="time-card">
+            <span id="days">00</span>
+            <label>Days</label>
+          </div>
+          <div class="time-card">
+            <span id="hours">00</span>
+            <label>Hours</label>
+          </div>
+          <div class="time-card">
+            <span id="minutes">00</span>
+            <label>Minutes</label>
+          </div>
+          <div class="time-card">
+            <span id="seconds">00</span>
+            <label>Seconds</label>
+          </div>
+        </div>
+
+        <div id="new-year-banner" class="hidden">
+          <h3 class="script-title">Happy New Year, My Love! 🎆🥂</h3>
+          <p>Cheers to another magical year together! 💜</p>
+        </div>
+
+        <button id="test-fireworks-btn" class="btn-soft">
+          Celebrate With Fireworks 🎆
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. A LETTER FROM ME TO YOU -->
+    <section id="letter" class="section reveal">
+      <div class="container">
+        <div class="section-header center">
+          <span class="pill-tag">💌 From My Heart</span>
+          <h2 class="section-title">A Little Letter For My Favourite Person</h2>
+        </div>
+
+        <div class="letter-paper">
+          <div class="letter-bow">🎀</div>
+          <div id="letter-body" class="handwritten-text"></div>
+          <div class="letter-controls">
+            <button id="replay-letter-btn" class="btn-soft">
+              Read Again 💌
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR LITTLE LOVE STORY -->
+    <section id="story" class="section reveal">
+      <div class="container">
+        <div class="section-header center">
+          <span class="pill-tag">🌸 Chapter by Chapter</span>
+          <h2 class="section-title">Our Little Love Story ❤️</h2>
+          <p class="section-subtitle">Every moment with you is my favourite memory.</p>
+        </div>
+
+        <div id="timeline-container" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 5. 12 WISHES FOR 12 MONTHS -->
+    <section id="wishes" class="section reveal">
+      <div class="container">
+        <div class="section-header center">
+          <span class="pill-tag">🌷 Tap Each Month</span>
+          <h2 class="section-title">12 Wishes For 12 Months 🌷</h2>
+          <p class="section-subtitle">A little wish from me to you for every single month ahead.</p>
+        </div>
+
+        <div id="wishes-grid" class="wishes-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. REASONS WHY I LOVE YOU -->
+    <section id="reasons" class="section reveal">
+      <div class="container center">
+        <span class="pill-tag">🥹 Endless Reasons</span>
+        <h2 class="section-title">Reasons Why I Love You 🥹</h2>
+
+        <div class="reason-card" id="reason-display-card">
+          <div class="reason-icon">💜</div>
+          <p id="reason-text" class="reason-text">Click the button below to see a reason...</p>
+          <span id="reason-counter" class="reason-counter"></span>
+        </div>
+
+        <button id="next-reason-btn" class="btn-primary">
+          One More Reason! 💗
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. SCRATCH CARD SURPRISE -->
+    <section id="scratch" class="section reveal">
+      <div class="container center">
+        <span class="pill-tag">🎁 Secret Message</span>
+        <h2 class="section-title">Scratch Card Surprise 🎁</h2>
+        <p class="section-subtitle">Scratch Here To Reveal Your New Year Surprise!</p>
+
+        <div class="scratch-container">
+          <div class="scratch-secret">
+            <span class="secret-emoji">🎟️💜</span>
+            <h3 id="scratch-title">Your Secret Surprise</h3>
+            <p id="scratch-message"></p>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button id="reset-scratch-btn" class="btn-soft">Reset Scratch Card ✨</button>
+      </div>
+    </section>
+
+    <!-- 8. MY FAVOURITE MEMORIES -->
+    <section id="memories" class="section reveal">
+      <div class="container">
+        <div class="section-header center">
+          <span class="pill-tag">📸 Polaroid Scrapbook</span>
+          <h2 class="section-title">My Favourite Memories 📸</h2>
+          <p class="section-subtitle">Click any photo to view it up close.</p>
+        </div>
+
+        <div id="memories-grid" class="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. OUR COUPLE QUIZ -->
+    <section id="quiz" class="section reveal">
+      <div class="container center">
+        <span class="pill-tag">💗 How Well Do You Know Us?</span>
+        <h2 class="section-title">Our Couple Quiz 💗</h2>
+
+        <div class="quiz-card">
+          <div id="quiz-content">
+            <div class="quiz-progress">
+              <span id="quiz-step">Question 1 of 5</span>
+            </div>
+            <h3 id="quiz-question" class="quiz-question"></h3>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback"></p>
+          </div>
+
+          <div id="quiz-result" class="hidden">
+            <h3 class="script-title" id="quiz-score-title"></h3>
+            <p id="quiz-score-message"></p>
+            <button id="restart-quiz-btn" class="btn-primary">Play Again 💗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. OPEN WHEN... ENVELOPES -->
+    <section id="open-when" class="section reveal">
+      <div class="container">
+        <div class="section-header center">
+          <span class="pill-tag">💌 Whenever You Need Me</span>
+          <h2 class="section-title">Open When... 💌</h2>
+          <p class="section-subtitle">Click an envelope whenever you need a little piece of me.</p>
+        </div>
+
+        <div id="envelopes-grid" class="envelopes-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. FINAL SURPRISE -->
+    <section id="final" class="section final-section reveal">
+      <div class="container center">
+        <div class="deco-row">🎆 ✨ 💜 ✨ 🎆</div>
+        <h2 class="final-heading">
+          One More Year, One More Chapter, One More Year Of US.
+        </h2>
+        <p class="final-message">
+          No matter how many calendars change, how many seasons pass, or how busy life gets—my favourite place will always be right next to you. Thank you for loving me, making me laugh, and filling my days with warmth.
+        </p>
+
+        <div class="final-signoff">
+          <h3 class="script-title">Happy New Year, My Mannnn! ❤️</h3>
+          <p class="subtitle">Thank you for being my favourite part of every year.</p>
+        </div>
+
+        <button id="final-fireworks-btn" class="btn-primary">
+          Launch New Year Magic 🎆💜
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL (For Photos/Videos) -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content lightbox-content">
+      <button class="modal-close" id="lightbox-close" aria-label="Close">×</button>
+      <div id="lightbox-media"></div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- OPEN WHEN LETTER MODAL -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content letter-modal-content">
+      <button class="modal-close" id="letter-modal-close" aria-label="Close">×</button>
+      <div class="letter-bow">💌</div>
+      <h3 id="modal-letter-title" class="script-title"></h3>
+      <p id="modal-letter-body" class="handwritten-text modal-body-text"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
